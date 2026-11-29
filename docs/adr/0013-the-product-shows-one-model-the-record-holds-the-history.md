@@ -4,8 +4,8 @@ Decided in spec [#209](https://github.com/noahlb1/exportspredictor/issues/209), 
 
 The shipped surfaces read like a lab notebook: the README led with a table of five versions, and a reader could not tell which model was served. So the project keeps two kinds of surface.
 
-- **Product surfaces** present the served model: what it is, how it was chosen, its 2023 result beside its benchmarks, and its limits. They are the README (outside its reproduction section), the main notebook, every app page, the model card, the API responses and the GitHub release page.
-- **The record** holds the chronology: every version, every Arm, every read of 2023, the gain ladder. It is the ADRs, `docs/research/`, the Test-year Ledger, the Model History notebook and the README's reproduction section.
+- **Product surfaces** present the served model: what it is, how it was chosen, its 2023 result beside its benchmarks, and its limits. They are the README, the main notebook, every app page, the model card, the API responses and the GitHub release page.
+- **The record** holds the chronology: every version, every Arm, every read of 2023, the gain ladder. It is the ADRs, `docs/research/`, the Test-year Ledger, the Model History notebook and the rebuild guide, [`docs/rebuild.md`](../rebuild.md), which holds what was the README's reproduction section.
 
 Design evidence (the Selection Measure, the alternatives considered on 2022, the five-fold confirmation, the search, ablation, learning curve, constraint test and benchmarks) stays in the product, framed as why the model is this way.
 
