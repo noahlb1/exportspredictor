@@ -14,7 +14,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from exportspredictor import governance
-from exportspredictor.product_surface import banned_terms, notebook_text, readme_text
+from exportspredictor.product_surface import banned_terms, notebook_text
 
 MAIN_NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks" / "exports_predictor.ipynb"
 
@@ -67,8 +67,8 @@ def _page(path: str | None) -> Callable[[], str]:
 
 
 def _readme() -> str:
-    """The README outside its reproduction section, which is part of the record (ADR 0013)."""
-    return readme_text((Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8"))
+    """The whole README; its reproduction steps are in docs/rebuild.md, part of the record (ADR 0013)."""
+    return (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
 
 APP_PAGES = {
     "Leaderboard": None,
@@ -80,7 +80,7 @@ APP_PAGES = {
 
 # Enrolment point: (surface name, collector returning its text).
 SURFACES: list[tuple[str, Callable[[], str]]] = [
-    ("README outside its reproduction section", _readme),
+    ("README", _readme),
     ("model card", _model_card),
     ("main notebook", _main_notebook),
     ("API /evaluation", _api("/evaluation")),
@@ -157,9 +157,3 @@ def test_history_phrases_are_found_across_case_plurals_and_line_breaks():
 def test_phrases_that_set_one_version_against_another_are_found():
     text = "Market Reach is the change this version keeps (0.60 on the old measure); that version's Lift."
     assert banned_terms(text) == ["this version", "old measure", "that version"]
-
-
-def test_the_readme_surface_leaves_out_only_the_reproduction_section():
-    readme = _readme()
-    assert "## The served model" in readme and "## Run the app" in readme and "## Repo map" in readme
-    assert "## Rebuild the data and artefacts" not in readme and "loop confirm" not in readme
