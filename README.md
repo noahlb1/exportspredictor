@@ -13,6 +13,8 @@ The app's words, defined in full in [GLOSSARY.md](GLOSSARY.md):
 
 ## Run the app
 
+To try it without installing anything, open the [online demo](https://huggingface.co/spaces/noahlb1/uk-exports-predictor). It may take a few minutes to wake up. To run it yourself:
+
 No GPU and no Python needed. You need [podman](https://podman.io/) with `podman compose`, or Docker; about 5 GB of free RAM; and 2.5 GB of disk for the trained model (a 0.9 GB download).
 
 ```powershell
@@ -93,6 +95,7 @@ What keeps the result honest:
 | `scripts/` | `rebuild.py` rebuilds every derived file and artefact; `research/` holds the scripts behind the research notes. |
 | `docs/` | Decision records, research notes, the Test-year Ledger and the [rebuild guide](docs/rebuild.md). |
 | `artefacts/` | Empty until the fetch or a rebuild fills it. `data/` is not tracked. |
+| `deploy/` | The online demo: a Hugging Face Space that runs the API and the app in one container. |
 | `.githooks/` | The pre-push hook: ruff, pyright and the suite. |
 | [CODING_STANDARDS.md](CODING_STANDARDS.md) | The modelling guardrails, the rules for each folder and the hardware budget. |
 
